@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Avalonia.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ic="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AvaloniaApp.Views.NewChartView"
+             x:DataType="vm:MainViewModel">
+
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="ButtonBackground" Color="#1F1F1F" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#333333" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#474747" />
+          <SolidColorBrush x:Key="ButtonForeground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FFFFFF" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="ButtonBackground" Color="#EBEBEB" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#D4D4D4" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#BDBDBD" />
+          <SolidColorBrush x:Key="ButtonForeground" Color="#1F1F1F" />
+          <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#1F1F1F" />
+          <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#1F1F1F" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Panel>
+    <StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="8">
+      <TextBlock Text="This is the new chart view"/>
+
+      <Button HorizontalAlignment="Center"
+              CornerRadius="8"
+              Command="{Binding GoBackCommand}">
+        <StackPanel Orientation="Horizontal"
+                    Spacing="4"
+                    VerticalAlignment="Center">
+          <ic:FluentIcon Icon="ArrowLeft"
+                         IconVariant="Regular"
+                         FontSize="16"/>
+          <TextBlock Text="Back"
+                     VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+
+    </StackPanel>
+  </Panel>
+</UserControl>

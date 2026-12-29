@@ -1,0 +1,92 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Avalonia.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ic="clr-namespace:FluentIcons.Avalonia;assembly=FluentIcons.Avalonia"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Avalonia.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Avalonia">
+
+  <Design.DataContext>
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+
+        <ResourceDictionary x:Key="Light">
+          <!-- main button -->
+          <SolidColorBrush x:Key="AccentButtonBackground" Color="#1F1F1F" />
+          <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#333333" />
+          <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#474747" />
+          <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFF" />
+          <!-- normal button -->
+          <SolidColorBrush x:Key="ButtonBackground" Color="#EBEBEB" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#E0E0E0" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#D4D4D4" />
+          <SolidColorBrush x:Key="ButtonForeground" Color="#1F1F1F" />
+          <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#1F1F1F" />
+          <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#1F1F1F" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+          <!-- main button -->
+          <SolidColorBrush x:Key="AccentButtonBackground" Color="#EBEBEB" />
+          <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#D4D4D4" />
+          <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#BDBDBD" />
+          <SolidColorBrush x:Key="AccentButtonForeground" Color="#1F1F1F" />
+          <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#1F1F1F" />
+          <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#1F1F1F" />
+          <!-- normal button -->
+          <SolidColorBrush x:Key="ButtonBackground" Color="#333333" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#3D3D3D" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#474747" />
+          <SolidColorBrush x:Key="ButtonForeground" Color="#EBEBEB" />
+          <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#EBEBEB" />
+          <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#EBEBEB" />
+        </ResourceDictionary>
+
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Window.Resources>
+
+
+  <Panel>
+    <StackPanel
+      IsVisible="{Binding CurrentPage, Converter={x:Static ObjectConverters.IsNull}}"
+      Width="200"
+      HorizontalAlignment="Center"
+      VerticalAlignment="Center"
+      Spacing="10">
+
+      <ic:FluentIcon
+        Icon="ChartMultiple"
+        IconVariant="Regular"
+        FontSize="48"
+        HorizontalAlignment="Center"
+        Margin="0,0,0,12" />
+
+      <Button
+        Classes="accent"
+        Content="New chart"
+        HorizontalAlignment="Stretch"
+        HorizontalContentAlignment="Center"
+        CornerRadius="8"
+        Command="{Binding CreateNewChartCommand}" />
+
+      <Button
+        Content="Open project"
+        HorizontalAlignment="Stretch"
+        HorizontalContentAlignment="Center"
+        CornerRadius="8" />
+    </StackPanel>
+
+    <ContentControl Content="{Binding CurrentPage}" />
+  </Panel>
+</Window>
