@@ -2,7 +2,12 @@
 [Bb]in/
 [Oo]bj/
 
+dist/
+
 # IDE
 .vs/
 *.user
 *.suo
+
+# macOS
+.DS_Store

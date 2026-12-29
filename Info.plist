@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>Chartify</string>
+  <key>CFBundleExecutable</key><string>Chartify</string>
+  <key>CFBundleIdentifier</key><string>com.cristian.chartify</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleIconFile</key><string>app</string>
+  <key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>
